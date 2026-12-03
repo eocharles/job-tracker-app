@@ -39,6 +39,27 @@ signs up with their own account and only ever sees their own applications.
 - Supabase: Auth (email/password) + Postgres, with Row Level Security
 - Deploy target: Vercel (free tier) + Supabase (free tier)
 
+## What I want to build next
+
+These are ideas, not features yet. Adding and editing jobs by hand will always stay.
+
+**Less typing**
+- Paste in a job email and get the application filled in.
+- Connect Gmail (read-only) so JobTrail finds applications and suggests updates, with
+  sweeps in the morning, afternoon and evening.
+- Give each user a private JobTrail address to forward job emails to, with no Gmail
+  access needed.
+- Add an approval step, so AI never changes the tracker unchecked.
+
+**Better follow-up**
+- Keep a status history and timeline for every application.
+- Send follow-up reminders, a morning summary, and "no reply in 14 days" alerts.
+
+**More insight and polish**
+- Show applications per week and which sources get replies.
+- Add resume and cover-letter uploads for each application.
+- Add dark mode.
+
 ## Run locally
 
 ```bash
