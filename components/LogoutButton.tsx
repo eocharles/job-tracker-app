@@ -13,7 +13,7 @@ export default function LogoutButton() {
         router.push("/login");
         router.refresh();
       }}
-      className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+      className="btn text-pine-100 hover:bg-pine-800 hover:text-white"
     >
       Log out
     </button>

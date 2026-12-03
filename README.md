@@ -1,19 +1,37 @@
 # JobTrail
 
-A multi-user web app for tracking job applications. Each person signs up with
-their own account and only ever sees their own applications.
+I built JobTrail, a multi-user web app for tracking job applications. Each person
+signs up with their own account and only ever sees their own applications.
 
-**What it does**
-- Sign up / log in with email and password (Supabase Auth)
-- Dashboard with counts by status, search by company or role, and filter by status
-- Pipeline: Saved, Applied, Screening, Interviewing, Offer, Rejected, Withdrawn
-- Add, edit, delete, and change the status of applications
-- Fields: company, role, location, work type, salary (as listed), source, listing
-  link, date applied, contact, next step, next-step date, notes
-- Follow-up flag when a next step is due (today or earlier) on an open application
-- Starts empty — no sample data and no copied-in applications
+## What I did
 
-**Stack**
+**Features I built**
+- I set up sign-up and log-in with email and password (Supabase Auth).
+- I built a dashboard with a drag-and-drop board and a list view.
+- I drew the pipeline as a trail: Saved, Applied, Screening, Interviewing and Offer are
+  waypoints that show counts and filter the applications. Rejected and Withdrawn sit
+  below it.
+- I added an "Up next" panel and a follow-up flag for when a next step is due (today or
+  earlier) on an open application.
+- I added search by company, role or location, sorting, and CSV export.
+- I made a slide-over form to add and edit applications, with these fields: company,
+  role, location, work type, salary (as listed), source, listing link, date applied,
+  contact, next step, next-step date, notes.
+- I kept it empty at the start: no sample data and no copied-in applications.
+
+**Design**
+- I gave the app a trail theme: pine green and marigold, a trail logo, and the
+  Bricolage Grotesque and Figtree fonts.
+- I made the layout work on phones as well as desktops.
+
+**Reliability and security**
+- I used Row Level Security so each user can only read and change their own rows.
+- I limited listing links to http(s) addresses, kept confirmation redirects on this
+  site, and stopped CSV exports from running pasted text as formulas.
+- I made failed saves show the reason and keep what was typed.
+- I worked out due dates from the visitor's own date, not the server's.
+
+**Stack I used**
 - Next.js 16 (App Router, TypeScript) + Tailwind CSS 4
 - Supabase: Auth (email/password) + Postgres, with Row Level Security
 - Deploy target: Vercel (free tier) + Supabase (free tier)
@@ -73,8 +91,11 @@ app/
   auth/callback/route.ts Email-confirmation callback
 components/
   AuthForm.tsx  ApplicationForm.tsx  DashboardClient.tsx  LogoutButton.tsx
+  ApplicationViews.tsx   Board columns, cards and list
+  Brand.tsx              Logo (same drawing as app/icon.svg)
 lib/
   types.ts               Status list + Application type + follow-up rule
+  csv.ts                 CSV export
   supabase/client.ts     Browser client
   supabase/server.ts     Server client (cookies)
   supabase/middleware.ts Session refresh, used by proxy.ts
@@ -83,7 +104,7 @@ supabase/schema.sql      Table + RLS policies (run once in Supabase)
 .env.example             Placeholder env vars only — no real values
 ```
 
-## What is NOT included
+## What I did not include
 
 - No email reminders or notifications (follow-ups are flagged on the dashboard only)
 - No resume or cover-letter uploads, no Gmail/LinkedIn import
