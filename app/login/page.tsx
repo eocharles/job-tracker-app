@@ -14,8 +14,8 @@ export default async function LoginPage({
     <AuthForm
       mode="login"
       initialError={
-        error === "confirmation_failed"
-          ? "That confirmation link didn't work. It may have expired or been opened in a different browser. Try logging in; your email may already be confirmed."
+        error === "link_failed"
+          ? "That email link didn't work. It may have expired or been opened in a different browser. If you just signed up, try logging in. If you were resetting your password, request a new link below."
           : undefined
       }
     />

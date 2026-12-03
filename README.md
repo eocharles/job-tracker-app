@@ -6,7 +6,7 @@ signs up with their own account and only ever sees their own applications.
 ## What I did
 
 **Features I built**
-- I set up sign-up and log-in with email and password (Supabase Auth).
+- I set up sign-up, log-in and password reset by email (Supabase Auth).
 - I built a dashboard with a drag-and-drop board and a list view.
 - I drew the pipeline as a trail: Saved, Applied, Screening, Interviewing and Offer are
   waypoints that show counts and filter the applications. Rejected and Withdrawn sit
@@ -81,7 +81,7 @@ Never commit `.env.local` or paste real keys into the code, README, or chat.
 5. In Supabase, **Authentication → URL Configuration**, set the **Site URL** to
    your Vercel URL (e.g. `https://job-tracker-app.vercel.app`) and add
    `https://job-tracker-app.vercel.app/auth/callback` under Redirect URLs, so
-   email-confirmation links come back to the deployed app instead of localhost.
+   email-confirmation and password-reset links come back to the deployed app instead of localhost.
 
 ## Project layout
 
@@ -89,13 +89,16 @@ Never commit `.env.local` or paste real keys into the code, README, or chat.
 app/
   page.tsx               Landing page
   login/  signup/        Auth pages (client forms)
+  forgot-password/       Asks for a reset link
+  reset-password/        Sets the new password
   dashboard/             Protected dashboard + server actions
     page.tsx  actions.ts
-  auth/callback/route.ts Email-confirmation callback
+  auth/callback/route.ts Email-confirmation and password-reset callback
   api/keep-alive/route.ts Scheduled Supabase check-in
 components/
   AuthForm.tsx  ApplicationForm.tsx  DashboardClient.tsx  LogoutButton.tsx
   ApplicationViews.tsx   Board columns, cards and list
+  AuthCard.tsx  ForgotPasswordForm.tsx  ResetPasswordForm.tsx
   Brand.tsx              Logo (same drawing as app/icon.svg)
 lib/
   types.ts               Status list + Application type + follow-up rule
