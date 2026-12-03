@@ -1,14 +1,23 @@
-import AuthForm from "@/components/AuthForm";
-import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import AuthForm from "@/components/AuthForm";
+import { isSignedIn } from "@/lib/supabase/server";
 
-export default async function LoginPage() {
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    if (data.user) redirect("/dashboard");
-  } catch {
-    // Not signed in (or Supabase not configured) — show the login form.
-  }
-  return <AuthForm mode="login" />;
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>;
+}) {
+  // redirect() works by throwing, so it must stay outside any try/catch.
+  if (await isSignedIn()) redirect("/dashboard");
+  const { error } = await searchParams;
+  return (
+    <AuthForm
+      mode="login"
+      initialError={
+        error === "confirmation_failed"
+          ? "That confirmation link didn't work. It may have expired or been opened in a different browser. Try logging in; your email may already be confirmed."
+          : undefined
+      }
+    />
+  );
 }

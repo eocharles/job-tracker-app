@@ -24,3 +24,14 @@ export async function createClient() {
     },
   });
 }
+
+/** True when the visitor has a valid session; false if not, or if Supabase is unreachable. */
+export async function isSignedIn(): Promise<boolean> {
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getUser();
+    return Boolean(data.user);
+  } catch {
+    return false;
+  }
+}

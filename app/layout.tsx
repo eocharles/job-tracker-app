@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
+
+const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "JobTrail",
@@ -9,10 +13,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full bg-slate-50 font-sans text-zinc-900 antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`h-full ${heading.variable} ${body.variable}`}>
+      <body className="min-h-full bg-mist font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }
