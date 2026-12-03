@@ -29,6 +29,9 @@ signs up with their own account and only ever sees their own applications.
 - I limited listing links to http(s) addresses, kept confirmation redirects on this
   site, and stopped CSV exports from running pasted text as formulas.
 - I made failed saves show the reason and keep what was typed.
+- I added three small database check-ins a day (`vercel.json` calls `/api/keep-alive`) so
+  a free Supabase project is less likely to be paused for inactivity. Supabase does not
+  guarantee this; only paid plans are never paused.
 - I worked out due dates from the visitor's own date, not the server's.
 
 **Stack I used**
@@ -89,6 +92,7 @@ app/
   dashboard/             Protected dashboard + server actions
     page.tsx  actions.ts
   auth/callback/route.ts Email-confirmation callback
+  api/keep-alive/route.ts Scheduled Supabase check-in
 components/
   AuthForm.tsx  ApplicationForm.tsx  DashboardClient.tsx  LogoutButton.tsx
   ApplicationViews.tsx   Board columns, cards and list
@@ -99,6 +103,7 @@ lib/
   supabase/client.ts     Browser client
   supabase/server.ts     Server client (cookies)
   supabase/middleware.ts Session refresh, used by proxy.ts
+vercel.json              Schedule for the check-ins (UTC)
 proxy.ts                 Refreshes the Supabase session on each request
 supabase/schema.sql      Table + RLS policies (run once in Supabase)
 .env.example             Placeholder env vars only — no real values
